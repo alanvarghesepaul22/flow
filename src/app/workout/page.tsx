@@ -16,7 +16,7 @@ export default function WorkoutPage() {
   const exercises = useExercisesStore((state) => state.exercises);
   const workout = useWorkoutStore();
   const addSession = useHistoryStore((state) => state.addSession);
-  const { playBeep, playBell } = useAudio();
+  const { playBeep, playBell, playChime } = useAudio();
 
   const startTimeRef = useRef<Date | null>(null);
 
@@ -79,10 +79,12 @@ export default function WorkoutPage() {
   useEffect(() => {
     if (workout.phase === 'work') {
       playBeep();
+    } else if (workout.phase === 'prep') {
+      playChime();
     } else if (workout.phase === 'rest' || workout.phase === 'completed') {
       playBell();
     }
-  }, [workout.phase, playBeep, playBell]);
+  }, [workout.phase, playBeep, playBell, playChime]);
 
   const handleEndWorkout = () => {
     workout.endWorkout();

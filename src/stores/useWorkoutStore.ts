@@ -50,8 +50,8 @@ export const useWorkoutStore = create<WorkoutStore>((set, get) => ({
     } else if (state.phase === 'work') {
       if (state.currentSet < currentExercise.sets) {
         newPhase = 'rest';
-        newTimeRemaining = currentExercise.restDuration;
-        newTotalTime = currentExercise.restDuration;
+        newTimeRemaining = 5;
+        newTotalTime = 5;
         newSet = state.currentSet + 1;
       } else {
         // Exercise completed
