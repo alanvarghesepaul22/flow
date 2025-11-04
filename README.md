@@ -1,12 +1,12 @@
 # Flow - Advanced Interval Workout Timer & Fitness Tracker
 
-[![Flow Workout App](https://img.shields.io/badge/Flow-Workout%20Timer-blue)](https://www.flow.theavp.in)
-[![PWA](https://img.shields.io/badge/PWA-Installable-green)](https://www.flow.theavp.in)
+[![Flow Workout App](https://img.shields.io/badge/Flow-Workout%20Timer-blue)](https://flow.theavp.in)
+[![PWA](https://img.shields.io/badge/PWA-Installable-green)](https://flow.theavp.in)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Ready-blue)](https://www.typescriptlang.org/)
 
 **Flow** is a professional, modern interval workout timer and fitness tracking app designed for athletes, fitness enthusiasts, and gym-goers. Create custom HIIT, Tabata, and circuit training routines with precision timing, drag-and-drop exercise management, and comprehensive progress tracking.
 
-🌐 **Live App**: [www.flow.theavp.in](https://www.flow.theavp.in)
+🌐 **Live App**: [flow.theavp.in](https://flow.theavp.in)
 
 ## ✨ Key Features
 
@@ -171,4 +171,4 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 **Flow** - Where Fitness Meets Technology. Transform your workouts with precision timing and intelligent tracking.
 
-🌐 [www.flow.theavp.in](https://www.flow.theavp.in)
+🌐 [www.flow.theavp.in](https://flow.theavp.in)
