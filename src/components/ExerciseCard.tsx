@@ -25,26 +25,26 @@ export function ExerciseCard({
   dragHandleProps
 }: ExerciseCardProps) {
   return (
-    <Card className="mb-3">
-      <CardContent className="p-4">
+    <Card className="mb-2">
+      <CardContent className="p-2.5 sm:p-3">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3 flex-1">
+          <div className="flex min-w-0 flex-1 items-center gap-2">
             {showDragHandle && (
               <div
                 {...dragHandleProps}
-                className="cursor-grab active:cursor-grabbing p-2 hover:bg-slate-700/20 active:bg-slate-700/30 rounded transition-colors touch-manipulation select-none min-w-11 min-h-11 flex items-center justify-center"
+                className="touch-none flex min-h-8 min-w-8 cursor-grab select-none items-center justify-center rounded p-1 hover:bg-slate-700/20 active:cursor-grabbing active:bg-slate-700/30"
               >
-                <GripVertical className="h-5 w-5 text-muted-foreground" />
+                <GripVertical className="h-4 w-4 text-muted-foreground" />
               </div>
             )}
             <div className="flex-1">
-              <h3 className="font-semibold text-lg">{exercise.name}</h3>
-              <div className="text-sm text-muted-foreground mt-1">
+              <h3 className="truncate text-base font-semibold">{exercise.name}</h3>
+              <div className="mt-0.5 text-xs text-muted-foreground">
                 Work: {formatDuration(exercise.workDuration)} | Rest: {formatDuration(exercise.restDuration)} | Sets: {exercise.sets}
               </div>
             </div>
           </div>
-          <div className="flex gap-2">
+          <div className="flex shrink-0 gap-1">
             <Button
               variant="ghost"
               size="icon"

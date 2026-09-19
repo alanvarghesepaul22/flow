@@ -37,12 +37,15 @@ export interface Reflection {
   qPriority: string;
 }
 
-interface DevDailyState {
+export interface DevDailyData {
   tasks: DailyTask[];
   habits: Habit[];
   logs: Record<string, { score?: number; habits?: Record<string, boolean | number> }>;
   reflections: Record<string, Reflection>;
   focusSessions: FocusSession[];
+}
+
+interface DevDailyState extends DevDailyData {
   addTask: (task: Omit<DailyTask, 'id' | 'completed'>) => void;
   updateTask: (id: string, fields: Partial<DailyTask>) => void;
   deleteTask: (id: string) => void;
@@ -52,6 +55,7 @@ interface DevDailyState {
   setHabitProgress: (id: string, value: boolean | number) => void;
   addFocusSession: (minutes: number, taskId?: string | null) => void;
   saveReflection: (reflection: Omit<Reflection, 'date'>) => void;
+  replaceData: (data: DevDailyData) => void;
   migrateLegacyData: () => void;
 }
 
@@ -117,6 +121,7 @@ export const useDevDailyStore = create<DevDailyState>()(
       saveReflection: (reflection) => set((state) => ({
         reflections: { ...state.reflections, [todayString()]: { ...reflection, date: todayString() } },
       })),
+      replaceData: (data) => set({ ...data }),
       migrateLegacyData: () => {
         const state = get();
         if (state.tasks.length || state.habits.length || state.focusSessions.length) return;

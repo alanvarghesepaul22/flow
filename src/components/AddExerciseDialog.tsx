@@ -69,7 +69,7 @@ export function AddExerciseDialog({ open, onOpenChange, exercise }: AddExerciseD
         <DialogHeader>
           <DialogTitle>{exercise ? 'Edit Exercise' : 'Add Exercise to Flow'}</DialogTitle>
         </DialogHeader>
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} autoComplete="off" className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="name">Exercise Name</Label>
             <Input

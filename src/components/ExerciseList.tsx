@@ -75,8 +75,8 @@ export function ExerciseList({ onEditExercise }: ExerciseListProps) {
     }),
     useSensor(TouchSensor, {
       activationConstraint: {
-        delay: 200,
-        tolerance: 8,
+        delay: 150,
+        tolerance: 5,
       },
     }),
     useSensor(KeyboardSensor, {
@@ -120,7 +120,7 @@ export function ExerciseList({ onEditExercise }: ExerciseListProps) {
       onDragEnd={handleDragEnd}
     >
       <SortableContext items={exercises.map(ex => ex.id)} strategy={verticalListSortingStrategy}>
-        <div className="space-y-3">
+        <div className="space-y-2">
           {exercises.map((exercise) => (
             <SortableExerciseCard
               key={exercise.id}
