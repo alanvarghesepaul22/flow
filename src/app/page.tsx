@@ -1,54 +1,32 @@
 'use client';
 
-import { useState } from 'react';
-import { PageHeader } from '@/components/PageHeader';
-import { ExerciseList } from '@/components/ExerciseList';
-import { AddExerciseDialog } from '@/components/AddExerciseDialog';
+import Link from 'next/link';
+import { ArrowRight, CheckCircle2, Dumbbell, Flame, ListChecks, Play, Timer, Zap } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Plus } from 'lucide-react';
-import { Exercise } from '@/types';
+import { useDevDailyStore, habitStreak, isHabitComplete, todayString } from '@/stores/useDevDailyStore';
 
-export default function RoutinesPage() {
-  const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
-  const [editingExercise, setEditingExercise] = useState<Exercise | null>(null);
+export default function DashboardPage() {
+  const { tasks, habits, logs, focusSessions } = useDevDailyStore();
+  const today = todayString();
+  const todayLog = logs[today];
+  const completedTasks = tasks.filter((task) => task.completed).length;
+  const completedHabits = habits.filter((habit) => isHabitComplete(habit, todayLog?.habits?.[habit.id])).length;
+  const focusMinutes = focusSessions.filter((session) => session.date === today).reduce((sum, session) => sum + session.durationMinutes, 0);
+  const scoreParts = [tasks.length ? completedTasks / tasks.length : 1, habits.length ? completedHabits / habits.length : 1, Math.min(1, focusMinutes / 240)];
+  const focusScore = Math.round(scoreParts.reduce((sum, value) => sum + value, 0) / scoreParts.length * 100);
+  const now = new Date().toTimeString().slice(0, 5);
+  const currentTask = tasks.find((task) => !task.completed && task.startTime <= now && task.endTime >= now);
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
 
-  const handleAddExercise = () => {
-    setEditingExercise(null);
-    setIsAddDialogOpen(true);
-  };
-
-  const handleEditExercise = (exercise: Exercise) => {
-    setEditingExercise(exercise);
-    setIsAddDialogOpen(true);
-  };
-
-  const handleDialogClose = (open: boolean) => {
-    setIsAddDialogOpen(open);
-    if (!open) {
-      setEditingExercise(null);
-    }
-  };
-
-  return (
-    <div className="min-h-screen bg-background">
-      <PageHeader
-        title="Flow - Workouts"
-        subtitle="Create and manage your exercise routines"
-        actions={
-          <Button onClick={handleAddExercise} size="sm">
-            <Plus className="h-4 w-4 mr-2" />
-            Add Exercise
-          </Button>
-        }
-      />
-      <main className="p-4">
-        <ExerciseList onEditExercise={handleEditExercise} />
-      </main>
-      <AddExerciseDialog
-        open={isAddDialogOpen}
-        onOpenChange={handleDialogClose}
-        exercise={editingExercise || undefined}
-      />
-    </div>
-  );
+  return <div className="mx-auto max-w-7xl space-y-6 p-4 sm:p-6">
+    <header className="flex flex-wrap items-end justify-between gap-4"><div><p className="text-sm text-muted-foreground">{new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' }).format(new Date())}</p><h1 className="mt-1 text-3xl font-bold tracking-tight sm:text-4xl">{greeting}, Dev<span className="text-primary">.</span></h1><p className="mt-2 text-muted-foreground">Make today intentional.</p></div><div className="flex gap-2"><Button asChild><Link href="/focus"><Play className="mr-2 h-4 w-4" />Start Focus</Link></Button><Button variant="outline" asChild><Link href="/planner">Plan Day</Link></Button></div></header>
+    <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"><MetricCard title="Focus score" value={`${focusScore}%`} detail={`${focusMinutes} minutes deep work`} icon={<Zap className="h-4 w-4" />} /><MetricCard title="Tasks" value={`${completedTasks}/${tasks.length}`} detail="scheduled blocks completed" icon={<CheckCircle2 className="h-4 w-4" />} /><MetricCard title="Habits" value={`${completedHabits}/${habits.length}`} detail="goals completed today" icon={<Flame className="h-4 w-4" />} /><MetricCard title="Workout" value="Ready" detail="build a routine or train" icon={<Dumbbell className="h-4 w-4" />} /></section>
+    <section className="grid gap-4 lg:grid-cols-[1.4fr_1fr]"><Card><CardHeader className="flex-row items-center justify-between"><CardTitle className="flex items-center gap-2 text-base"><Timer className="h-4 w-4 text-primary" />Active time block</CardTitle><Button variant="ghost" size="sm" asChild><Link href="/planner">View planner <ArrowRight className="ml-1 h-3 w-3" /></Link></Button></CardHeader><CardContent>{currentTask ? <div className="rounded-lg border border-primary/30 bg-primary/5 p-4"><div className="mb-2 flex items-center justify-between text-xs text-muted-foreground"><span className="rounded bg-primary/15 px-2 py-1 text-primary">{currentTask.category}</span><span>{currentTask.startTime} – {currentTask.endTime}</span></div><h3 className="text-lg font-semibold">{currentTask.title}</h3>{currentTask.notes && <p className="mt-1 text-sm text-muted-foreground">{currentTask.notes}</p>}</div> : <Empty message="No active block right now." action="Schedule a block" href="/planner" />}</CardContent></Card><Card><CardHeader className="flex-row items-center justify-between"><CardTitle className="flex items-center gap-2 text-base"><ListChecks className="h-4 w-4 text-primary" />Today&apos;s checklist</CardTitle><Button variant="outline" size="sm" asChild><Link href="/planner">Manage</Link></Button></CardHeader><CardContent className="space-y-2">{tasks.slice(0, 5).map((task) => <div key={task.id} className="flex items-center gap-3 rounded-md border p-3 text-sm"><span className={task.completed ? 'text-primary' : 'text-muted-foreground'}>{task.completed ? '●' : '○'}</span><span className={task.completed ? 'flex-1 text-muted-foreground line-through' : 'flex-1'}>{task.title}</span><span className="text-xs text-muted-foreground">{task.startTime}</span></div>)}{!tasks.length && <Empty message="No tasks planned yet." action="Add your first task" href="/planner" />}</CardContent></Card></section>
+    <section><div className="mb-3 flex items-center justify-between"><h2 className="text-lg font-semibold">Habit board</h2><Button variant="ghost" size="sm" asChild><Link href="/habits">View all <ArrowRight className="ml-1 h-3 w-3" /></Link></Button></div><div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">{habits.slice(0, 6).map((habit) => { const value = todayLog?.habits?.[habit.id]; const complete = isHabitComplete(habit, value); return <Card key={habit.id}><CardContent className="p-4"><div className="flex items-center justify-between gap-3"><div><p className={complete ? 'font-medium text-muted-foreground line-through' : 'font-medium'}>{habit.name}</p><p className="mt-1 text-xs text-muted-foreground">{habit.type === 'boolean' ? (complete ? 'Complete today' : 'Not completed') : `${Number(value ?? 0)} / ${habit.target}`}</p></div><span className="flex items-center gap-1 text-xs text-primary"><Flame className="h-3 w-3" />{habitStreak(habit, logs)}d</span></div></CardContent></Card>; })}{!habits.length && <Card className="md:col-span-2 xl:col-span-3"><CardContent><Empty message="No habits configured yet." action="Create a habit" href="/habits" /></CardContent></Card>}</div></section>
+  </div>;
 }
+
+function MetricCard({ title, value, detail, icon }: { title: string; value: string; detail: string; icon: React.ReactNode }) { return <Card><CardContent className="p-4"><div className="flex items-center justify-between text-sm text-muted-foreground"><span>{title}</span><span className="text-primary">{icon}</span></div><p className="mt-3 text-2xl font-bold">{value}</p><p className="mt-1 text-xs text-muted-foreground">{detail}</p></CardContent></Card>; }
+function Empty({ message, action, href }: { message: string; action: string; href: string }) { return <div className="py-6 text-center"><p className="text-sm text-muted-foreground">{message}</p><Button variant="link" size="sm" asChild><Link href={href}>{action} <ArrowRight className="ml-1 h-3 w-3" /></Link></Button></div>; }

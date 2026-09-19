@@ -1,24 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { BottomNavigation } from "@/components/BottomNavigation";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import { AppShell } from "@/components/AppShell";
 
 export const metadata: Metadata = {
-  title: {
-    default: "Flow - Advanced Interval Workout Timer & Fitness Tracker",
-    template: "%s | Flow Workout App"
-  },
-  description: "Flow: Professional interval workout timer for HIIT, Tabata, circuit training. Create custom routines, track progress, manage exercises. Perfect for fitness enthusiasts, athletes, gym goers. Features drag-drop workout builder, audio cues, history tracking.",
+  title: { default: "DevDaily", template: "%s | DevDaily" },
+  description: "DevDaily combines daily planning, deep work, healthy habits, fitness, and reflection in one personal workspace.",
   keywords: [
     "interval workout timer",
     "HIIT timer",
@@ -58,15 +44,12 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  metadataBase: new URL("https://www.flow.theavp.in"),
-  alternates: {
-    canonical: "https://www.flow.theavp.in",
-  },
+  metadataBase: new URL("http://localhost:3000"),
   openGraph: {
-    title: "Flow - Advanced Interval Workout Timer & Fitness Tracker",
-    description: "Professional interval workout timer for HIIT, Tabata, circuit training. Create custom routines, track progress, manage exercises with drag-drop builder.",
-    url: "https://www.flow.theavp.in",
-    siteName: "Flow Workout App",
+    title: "DevDaily",
+    description: "Plan your day, focus deeply, and move consistently.",
+    url: "http://localhost:3000",
+    siteName: "DevDaily",
     locale: "en_US",
     type: "website",
     images: [
@@ -80,8 +63,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Flow - Advanced Interval Workout Timer",
-    description: "Professional workout timer for HIIT, Tabata, circuit training. Create custom routines with drag-drop builder.",
+    title: "DevDaily",
+    description: "Plan your day, focus deeply, and move consistently.",
     images: ["/icon.svg"],
     creator: "@flowworkout",
   },
@@ -121,11 +104,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased pb-16`}
-      >
-        {children}
-        <BottomNavigation />
+      <body className="antialiased">
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   );

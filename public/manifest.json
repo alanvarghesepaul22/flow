@@ -1,7 +1,7 @@
 {
-  "name": "Flow - Advanced Interval Workout Timer & Fitness Tracker",
-  "short_name": "Flow Workout",
-  "description": "Flow: Professional interval workout timer for HIIT, Tabata, circuit training. Create custom routines, track progress, manage exercises. Perfect for fitness enthusiasts, athletes, gym goers. Features drag-drop workout builder, audio cues, history tracking.",
+  "name": "DevDaily - Plan. Focus. Move.",
+  "short_name": "DevDaily",
+  "description": "Plan your day, focus deeply, build healthy habits, and move consistently.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -26,17 +26,17 @@
   ],
   "shortcuts": [
     {
-      "name": "Start Workout",
-      "short_name": "Workout",
-      "description": "Begin your interval training session",
-      "url": "/workout",
+      "name": "Start Focus",
+      "short_name": "Focus",
+      "description": "Start a deep-work focus session",
+      "url": "/focus",
       "icons": [{ "src": "/icon.svg", "sizes": "192x192" }]
     },
     {
-      "name": "View History",
-      "short_name": "History",
-      "description": "Check your workout progress and history",
-      "url": "/history",
+      "name": "Open Planner",
+      "short_name": "Planner",
+      "description": "Plan today&apos;s schedule",
+      "url": "/planner",
       "icons": [{ "src": "/icon.svg", "sizes": "192x192" }]
     }
   ]
